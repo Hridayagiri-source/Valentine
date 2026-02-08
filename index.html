@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Valentine 💖</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#ff758c,#ffb199);
+    overflow:hidden;
+}
+
+/* container responsive */
+.container{
+    width:95%;
+    max-width:520px;
+    padding:clamp(20px,4vw,40px);
+    background:white;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.25);
+}
+
+/* heading responsive */
+h1{
+    color:#ff4d6d;
+    font-size:clamp(22px,5vw,36px);
+    margin-bottom:15px;
+}
+
+/* paragraph */
+p{
+    font-size:clamp(14px,3.5vw,18px);
+    margin-bottom:20px;
+    color:#444;
+}
+
+/* images responsive grid */
+.photos{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.photos img{
+    width:100%;
+    aspect-ratio:1/1;
+    border-radius:15px;
+
+}
+
+/* buttons */
+.buttons{
+    position:relative;
+    height:100px;
+}
+
+button{
+    padding:clamp(10px,2.5vw,16px) clamp(20px,5vw,30px);
+    font-size:clamp(14px,3vw,18px);
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+#no{
+    position:absolute;
+    background:#ddd;
+}
+
+/* success text */
+.success{
+    display:none;
+    font-size:clamp(18px,4vw,26px);
+    margin-top:20px;
+    color:#ff4d6d;
+    font-weight:bold;
+}
+
+/* bigger layout for large screens */
+@media (min-width:900px){
+    .container{
+        max-width:650px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Will You Be My Valentine? 💖</h1>
+
+    <div class="photos">
+        <!-- replace with your photos -->
+        <img src="4.jpg">
+        <img src="3.jpg">
+        <img src="5.jpg">
+    </div>
+
+    <p>
+        Timi bina din adho jasto lagcha 😔  
+        Timro smile dekhe matrai khusi lagcha 😊  
+        So... will you be mine? ❤️
+    </p>
+
+    <div class="buttons">
+        <button id="yes">Yes ❤️</button>
+        <button id="no">No 😢</button>
+    </div>
+
+    <div id="success" class="success">
+        You just made my heart super happy 😍<br>
+        From now you are my official Valentine 💕<br>
+    </div>
+
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const success = document.getElementById("success");
+
+const messages = [
+    "No? 😭",
+    "Please 😢",
+    "Sochera hera na 🥺",
+    "Heart break huncha 💔",
+    "Last chance 😔",
+    "Okay fine… Yes click gara ❤️"
+];
+
+let count = 0;
+
+/* move button safely inside screen for ANY device */
+function moveButton(){
+    const maxX = window.innerWidth - 120;
+    const maxY = window.innerHeight - 120;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    noBtn.innerText = messages[count % messages.length];
+    count++;
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+yesBtn.addEventListener("click", () => {
+    success.style.display = "block";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+});
+</script>
+
+</body>
+</html>
